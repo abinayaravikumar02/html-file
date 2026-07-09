@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SportsPro Equipment Store</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+background:#f4f4f4;
+}
+
+/* LOGIN */
+
+#loginPage{
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#00416A,#E4E5E6);
+}
+
+.login-box{
+background:white;
+padding:40px;
+width:350px;
+border-radius:15px;
+box-shadow:0 15px 40px rgba(0,0,0,.3);
+text-align:center;
+}
+
+.login-box h1{
+margin-bottom:20px;
+color:#003366;
+}
+
+.login-box input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:8px;
+border:1px solid #ccc;
+}
+
+.login-box button{
+width:100%;
+padding:12px;
+background:#003366;
+color:white;
+border:none;
+border-radius:8px;
+font-size:17px;
+cursor:pointer;
+}
+
+.login-box button:hover{
+background:#0066cc;
+}
+
+/* WEBSITE */
+
+#website{
+display:none;
+}
+
+/* HEADER */
+
+header{
+background:#003366;
+color:white;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+position:sticky;
+top:0;
+z-index:1000;
+}
+
+.logo{
+font-size:30px;
+font-weight:bold;
+}
+
+nav a{
+color:white;
+margin:15px;
+text-decoration:none;
+font-size:18px;
+}
+
+nav a:hover{
+color:gold;
+}
+
+/* HERO */
+
+.hero{
+height:500px;
+background:url("https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1600&q=80") center/cover;
+display:flex;
+justify-content:center;
+align-items:center;
+color:white;
+text-align:center;
+}
+
+.hero h1{
+font-size:55px;
+background:rgba(0,0,0,.6);
+padding:20px;
+border-radius:10px;
+}
+
+/* PRODUCTS */
+
+.products{
+padding:60px 5%;
+}
+
+.products h2{
+text-align:center;
+margin-bottom:30px;
+color:#003366;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+}
+
+.card img{
+width:100%;
+height:220px;
+object-fit:cover;
+}
+
+.card-body{
+padding:20px;
+text-align:center;
+}
+
+.card h3{
+margin-bottom:10px;
+}
+
+.price{
+font-size:22px;
+color:green;
+margin:10px;
+}
+
+.card button{
+padding:10px 20px;
+background:#003366;
+color:white;
+border:none;
+border-radius:8px;
+cursor:pointer;
+}
+
+.card button:hover{
+background:#0077ff;
+}
+
+/* CART */
+
+.cart{
+padding:50px;
+background:white;
+margin:30px;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+}
+
+.cart h2{
+color:#003366;
+}
+
+#cartItems li{
+margin:10px 0;
+}
+
+.total{
+font-size:24px;
+color:green;
+margin-top:15px;
+}
+
+/* ABOUT */
+
+.about{
+padding:60px;
+text-align:center;
+background:#003366;
+color:white;
+}
+
+.about p{
+max-width:900px;
+margin:auto;
+font-size:18px;
+line-height:1.7;
+}
+
+/* CONTACT */
+
+.contact{
+padding:60px;
+text-align:center;
+}
+
+.contact form{
+max-width:600px;
+margin:auto;
+}
+
+.contact input,
+.contact textarea{
+width:100%;
+padding:15px;
+margin:10px;
+border-radius:8px;
+border:1px solid gray;
+}
+
+.contact button{
+padding:15px 30px;
+background:#003366;
+color:white;
+border:none;
+border-radius:8px;
+font-size:18px;
+cursor:pointer;
+}
+
+/* FOOTER */
+
+footer{
+background:#222;
+color:white;
+text-align:center;
+padding:20px;
+}
+
+@media(max-width:700px){
+
+.hero h1{
+font-size:35px;
+}
+
+nav{
+display:flex;
+flex-wrap:wrap;
+}
+
+}
+</style>
+
+</head>
+<body>
+
+<!-- LOGIN -->
+
+<div id="loginPage">
+
+<div class="login-box">
+
+<h1>SportsPro Login</h1>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button onclick="login()">Login</button>
+
+<p style="margin-top:15px;">Demo Login<br><b>admin / 1234</b></p>
+
+</div>
+
+</div>
+
+<!-- WEBSITE -->
+
+<div id="website">
+
+<header>
+
+<div class="logo">🏆 SportsPro</div>
+
+<nav>
+
+<a href="#">Home</a>
+
+<a href="#products">Products</a>
+
+<a href="#cart">Cart</a>
+
+<a href="#about">About</a>
+
+<a href="#contact">Contact</a>
+
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h1>Premium Sports Equipment Store</h1>
+
+</section>
+
+<section class="products" id="products">
+
+<h2>Featured Products</h2>
+
+<div class="grid">
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1543351611-58f69d7c1781?auto=format&fit=crop&w=800&q=80">
+<div class="card-body">
+<h3>Football</h3>
+<div class="price">₹3,299</div>
+<button onclick="addCart('Football',3299)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1627627256672-027a4613d028?auto=format&fit=crop&w=800&q=80">
+<div class="card-body">
+<h3>Basketball</h3>
+<div class="price">₹2,999</div>
+<button onclick="addCart('Basketball',2999)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1542144582-1ba00456b5e3?auto=format&fit=crop&w=800&q=80">
+<div class="card-body">
+<h3>Tennis Racket</h3>
+<div class="price">₹9,999</div>
+<button onclick="addCart('Tennis Racket',9999)">Add to Cart</button>
+</div>
+</div>
+
+<div class="card">
+<img src="https://images.unsplash.com/photo-1490473348213-0655874ee3f1?auto=format&fit=crop&w=800&q=80">
+<div class="card-body">
+<h3>Running Shoes</h3>
+<div class="price">₹7,499</div>
+<button onclick="addCart('Running Shoes',7499)">Add to Cart</button>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="cart" id="cart">
+
+<h2>Shopping Cart</h2>
+
+<ul id="cartItems"></ul>
+
+<div class="total">
+Total: ₹<span id="total">0</span>
+</div>
+
+</section>
+
+<section class="about" id="about">
+
+<h2>About SportsPro</h2>
+
+<br>
+
+<p>
+
+SportsPro is your trusted destination for premium sports equipment.
+We offer footballs, basketballs, tennis gear, cricket equipment,
+fitness accessories, running shoes, gym essentials, and outdoor sports
+products from top international brands. Our mission is to provide
+high-quality equipment at affordable prices for athletes of every level.
+
+</p>
+
+</section>
+
+<section class="contact" id="contact">
+
+<h2>Contact Us</h2>
+
+<form>
+
+<input type="text" placeholder="Your Name">
+
+<input type="email" placeholder="Email">
+
+<textarea rows="5" placeholder="Your Message"></textarea>
+
+<button type="submit">Send Message</button>
+
+</form>
+
+</section>
+
+<footer>
+
+<h3>SportsPro Equipment Shop</h3>
+
+<p>Email: info@sportspro.com</p>
+
+<p>Phone: +1 555-123-4567</p>
+
+<p>© 2026 SportsPro. All Rights Reserved.</p>
+
+</footer>
+
+</div>
+
+<script>
+
+function login(){
+
+let user=document.getElementById("username").value;
+let pass=document.getElementById("password").value;
+
+if(user=="admin" && pass=="1234")
+{
+document.getElementById("loginPage").style.display="none";
+document.getElementById("website").style.display="block";
+}
+else{
+alert("Invalid Login");
+}
+
+}
+
+let total=0;
+
+function addCart(name,price){
+
+let li=document.createElement("li");
+
+li.innerHTML=name+" - ₹"+price;
+
+document.getElementById("cartItems").appendChild(li);
+
+total+=price;
+
+document.getElementById("total").innerHTML=total;
+
+}
+
+</script>
+
+</body>
+</html>
